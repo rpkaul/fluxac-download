@@ -1,0 +1,41 @@
+# Copies the newest signed client build from the AC server into a release here, so players can download it from
+# GitHub (fast everywhere; some ISPs reach the AC server's Cloudflare address only over a very slow route).
+# Only builds the AC server offers as signed updates (GET /v1/client/update) are copied, after the file's SHA-256
+# and size match. Needs no secrets. Fixed link: releases/latest/download/fluxac.exe
+name: Mirror client build
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror the newest signed build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          AC: https://ac.fluxcs.app
+        run: |
+          set -euo pipefail
+          info=$(curl -fsS "$AC/v1/client/update") || { echo "no signed build on the AC server"; exit 0; }
+          build=$(jq -r .build <<<"$info"); sha=$(jq -r .sha256 <<<"$info"); size=$(jq -r .size <<<"$info")
+          tag="build-$build"
+          if gh release view "$tag" -R "$REPO" > /dev/null 2>&1; then echo "$tag is already here"; exit 0; fi
+          curl -fsS -o fluxac.exe "$AC/download/fluxac.exe"
+          # a newer build uploaded in between: the hash differs, the next run takes it
+          echo "$sha  fluxac.exe" | sha256sum -c -
+          test "$(stat -c %s fluxac.exe)" = "$size"
+          echo "$sha  fluxac.exe" > fluxac.exe.sha256
+          gh release create "$tag" fluxac.exe fluxac.exe.sha256 -R "$REPO" --latest \
+            --title "Flux Anti-Cheat (build $build)" --notes "Windows client, build $build. SHA-256: \`$sha\`"
+          echo "mirrored $tag"
