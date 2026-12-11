@@ -1,6 +1,6 @@
 # Flux Anti-Cheat - download
 
-**Download:** https://github.com/rpkaul/fluxac-download/releases/download/build-6/fluxac.exe
+**Download:** https://github.com/rpkaul/fluxac-download/releases/download/build-12/fluxac.exe
 
 Windows client for Flux tournaments. Start it before you join the match server and keep it running while you play
 (it lives in the tray, bottom right). On its first start it updates itself to the newest build; later updates come
