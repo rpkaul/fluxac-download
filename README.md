@@ -17,6 +17,12 @@ Free for players. On its first start it updates itself to the newest version, an
 
 If Windows shows "Windows protected your PC", click **More info → Run anyway**. Each [release](https://github.com/rpkaul/fluxac-download/releases) lists the SHA-256 of its file, so you can check your download.
 
+## Help and contact
+
+- **Discord:** [discord.fluxcs.app](https://discord.fluxcs.app/)
+- **Email:** [contact@fluxcs.app](mailto:contact@fluxcs.app)
+- **Website:** [fluxcs.app](https://fluxcs.app)
+
 ## About
 
 Flux Anti-Cheat is made by the team behind [fluxcs.app](https://fluxcs.app) and protects the CS2 matches played there. It is not affiliated with or endorsed by Valve. Counter-Strike and CS2 are trademarks of Valve Corporation.
