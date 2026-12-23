@@ -1,11 +1,24 @@
-# Flux Anti-Cheat - download
+# Flux Anti-Cheat: CS2 anti-cheat for tournaments and community servers
 
-**Download:** https://github.com/rpkaul/fluxac-download/releases/download/build-20/fluxac.exe
+**Flux Anti-Cheat** is a Counter-Strike 2 (CS2) anti-cheat for Windows. Players run it during Flux tournaments, leagues, scrims and PUG servers, so organisers can keep matches fair.
 
-Windows client for Flux tournaments. Start it before you join the match server and keep it running while you play
-(it lives in the tray, bottom right). On its first start it updates itself to the newest build; later updates come
-the same way (at start, or with "Check for updates").
+It is the anti-cheat we use on **[fluxcs.app](https://fluxcs.app)**, our panel for running Counter-Strike 2 tournaments and matches.
 
-If Windows shows "Windows protected your PC", click **More info → Run anyway**.
+### [Download Flux Anti-Cheat for Windows](https://github.com/rpkaul/fluxac-download/releases/download/build-20/fluxac.exe)
 
-Each release lists the file's SHA-256. This repository only mirrors the official builds; it holds no source code.
+Free for players. On its first start it updates itself to the newest version, and later updates come by themselves too.
+
+## How to use it
+
+1. Close CS2.
+2. Start `fluxac.exe` and wait for **Running · connected**.
+3. Click **Launch CS2** and join your match server.
+4. Keep Flux Anti-Cheat open while you play. It stays in the tray, bottom right.
+
+If Windows shows "Windows protected your PC", click **More info → Run anyway**. Each [release](https://github.com/rpkaul/fluxac-download/releases) lists the SHA-256 of its file, so you can check your download.
+
+## About
+
+Flux Anti-Cheat is made by the team behind [fluxcs.app](https://fluxcs.app) and protects the CS2 matches played there. It is not affiliated with or endorsed by Valve. Counter-Strike and CS2 are trademarks of Valve Corporation.
+
+**Keywords:** CS2 anti-cheat, Counter-Strike 2 anti-cheat, Counter-Strike anti-cheat, CS2 anticheat download, anti-cheat for CS2 tournaments, CS2 community server anti-cheat, CS2 PUG anti-cheat, CS2 scrim and league anti-cheat, esports anti-cheat, client-side anti-cheat for Windows
